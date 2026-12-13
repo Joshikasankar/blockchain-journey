@@ -1,0 +1,7 @@
+SOLIDITY : 
+  * Solidity is a high level programming language and object oriented programming language.
+  * It mainly used for writing smartContracts in blockchain platforms like Ethereum.
+  * smartContracts are programs that automatically execute when predefined conditions are met.
+  * it is statically typed language,which means variable type must be decleared.
+  * Solidity code is compiled into bytecode then runs on Ethereum Virtual Machine (EVM)
+
