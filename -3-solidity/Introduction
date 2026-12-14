@@ -4,4 +4,16 @@ SOLIDITY :
   * smartContracts are programs that automatically execute when predefined conditions are met.
   * it is statically typed language,which means variable type must be decleared.
   * Solidity code is compiled into bytecode then runs on Ethereum Virtual Machine (EVM)
+-------------------------------------------------------------- 
+STRUCTURE : 
+// SPDX-License-Identifier: MIT   // license
+pragma solidity ^0.8.20;          // compiler version
+
+contract Hello {                  // class maari
+    uint256 public number;        // state variable
+    
+    function set(uint256 _n) public {   // function
+        number = _n;
+    }
+}
 
