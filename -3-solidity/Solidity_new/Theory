@@ -1,0 +1,118 @@
+                        CHUNK 1: Blockchain, Ethereum, Smart Contract
+                       --------------------------------------------------
+BLOCKCHAIN :
+     A digital ledger that stores transactions in blocks. 
+     Copies are kept by all nodes in the network. 
+     If someone edits their own copy, it will not match the other nodes, so the network rejects it.
+    That is why data cannot be changed.
+
+ETHEREUM :
+      a blockchain where you can run code (smart contracts), not only transfer money.
+
+SMART CONTRACTS :
+      a small program stored on the blockchain.
+      Rules are in code, and nobody can change it after deploy.
+
+ BITCOIN VS ETHEREUM 
+      BITCOIN                                    ETHEREUM
+      BTC is used for transaction                ETH is used
+      it mainly used for money transfer          it used for monet transfer + smart contracts
+
+CAN A BUG IN A DEPLOYED SMART CONTRACT BE FIXED ?
+     No. Deployed code cannot be changed. (Proxy contracts are a technique to work around this.
+
+In which currency is gas paid on Ethereum? ETH.
+
+---------------------------------------------------------------------------------------------------------
+                         CHUNK 2: EVM, Accounts, Gas.
+                      -----------------------------------
+EVM :
+   Ethereum Virtuak Machine.
+   runs the compiled bytecode of a contract. Every node has one.
+    JAVA comparision 
+     java -----------> .java > javac > bytecode > JVM
+     Solidity -------> .sol  > solc  > bytecode > EVM
+          EOA (Wallet Account) : controlled by person with private key
+          No code  eg  : MetaMask
+ 
+          Contract Account :  controlled by its own code.
+          Eg : DEployed Conter.
+    Here only EOA can start the transaction.a smart contract only react to it.
+ 
+    One difference between an EOA and a contract account? 
+          An EOA is controlled by a person (private key) and has no code.
+          A contract account is controlled by code.
+          Only an EOA can start a transaction.
+
+GAS FEE :
+      fee for computation, paid in ETH. Stops spam and infinite loops. Writing to storage costs more.
+
+      Does getCount() cost gas? Does increment()?
+            getCount() (view) only reads data, so no transaction and no gas.
+            increment() writes data, so it needs a transaction and gas.
+            Rule: read = free, write = gas.
+
+When you deploy Counter, what is the contract, and what did you deploy from?
+        The deployed Counter is a contract account. 
+        You deployed it from a wallet account (EOA), because only an EOA can start a transaction. 
+        After deploy, the contract gets its own address.
+-----------------------------------------------------------------------------------------------------
+                             CHUNK 3: Transaction, Wei, Testnet, ABI
+
+TRANSACTION :
+          a request from a wallet account to change blockchain state.
+          It contains from, to, value, data, gas limit and a signature.
+          Deploying a contract is also a transaction (the "to" field is empty).
+
+UNITS: 
+      1 ETH = 10^18 wei. 1 gwei = 10^9 wei. 
+      Solidity uses wei (integers, no decimals), like storing money in paise as long in Java.
+
+TESTNET :
+       a practice blockchain with no real value. Sepolia is the main one.
+       Test ETH comes free from a faucet.
+ABI  :
+        a JSON "menu card" of the contract's functions, parameters and return types.
+        Frontends use it to talk to the contract. 
+        Like an interface in Java.
+
+What happens when you click increment()? 
+    A transaction is created.
+    It has from (your wallet), to (the Counter contract address), data (the increment call) and gas.
+    It is needed because increment() changes (writes) blockchain data.
+
+How many wei is 1 ETH? 
+     10^18 wei (1,000,000,000,000,000,000).
+
+Why use Sepolia? It is a testnet: 
+     a practice network where the coins have no real value, so you can deploy and test contracts for free.
+
+How many wei is 0.5 ETH? 
+     5 x 10^17 wei (500,000,000,000,000,000).
+
+Three key properties of smart contracts
+       Immutable: code cannot change after deploy.
+       Deterministic: same input gives the same output on every node.
+       Public: contract code and data are visible to everyone (even private variables). 
+
+--------------------------------------------------------------------------------------------
+Quick comparison: 
+        Java and Solidity
+            Java	                                                     Solidity / Ethereum
+            JVM	                                                                 EVM
+            javac                                                                solc
+         Bytecode (.class)	                                               Bytecode + ABI
+         JDK tools	                                                      Foundry / Hardhat
+          class	                                                              contract
+        Runs on your server, can be changed	                           Runs on the blockchain, 
+                                                                     cannot be changed after deploy
+           Free to run	                                                Every write costs gas
+
+
+
+
+
+
+
+
+
