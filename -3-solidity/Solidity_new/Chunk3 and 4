@@ -1,0 +1,166 @@
+                           CHUNK 4: CONTRACT STRUCTURE ABD DATATYPES
+                        ------------------------------------------------
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Hello {
+    uint256 public number;
+}
+     SPDX-License-Identifier`: license label on the first line of the file.
+     pragma solidity ^0.8.20;`: compiler version. `^0.8.20` means 0.8.20 or higher, below 0.9.0.
+     contract`: like a Java `class`.
+
+
+DATA TYPES :
+
+ Type                 Stores                                        Example 
+
+uint256             Positive numbers only (0 and above)             uint256 age = 22;
+int256               Positive and negative numbers                  int256 temp = -5;
+bool                 true / false                                   bool isActive = true;
+address              Wallet or contract address                     address owner = msg.sender;
+string                 Text                                         string name = "Josh";
+
+
+Rules:
+- No `float` or `double`. Only integers (this is why ETH amounts are in wei).
+- `uint` is shorthand for `uint256`.
+- No `null`. Variables get default values: `uint` = 0, `bool` = false, `address` = zero address (`0x000...0`), `string` = "".
+
+1. Can `uint256` store a negative number?
+        No. `uint256` stores only positive numbers (and 0). 
+        int256` stores both positive and negative.
+
+2. What is stored in an `address` variable?
+         An address, like a wallet address (for example, the sender's address). 
+         It can also be a contract address, because both are `0x...` addresses.
+
+3. `uint256 public count;` has no value assigned. What is `count`?
+          0 (the default value).
+---------------------------------------------------------------------------------------------------------
+
+                        CHUNK 5: STRUCT ARRAY MAPPING
+
+     STRUCT= a form with fields (like a Java class with only fields, no methods)
+
+           struct Person {
+                string name;
+                uint256 age;
+                address wallet;
+            }
+Create one: `Person("Josh", 22, msg.sender)` (values in the same order as the struct fields). Read a field with a dot: `p.name`.
+
+  ARRAY = a list
+     uint256[] public numbers;        // dynamic size
+     uint256[3] public fixedNumbers;  // fixed size
+
+ Operation                Solidity                  Java 
+   Add                   numbers.push(10);        list.add(10)
+   Count                 numbers.length           list.size()
+   Get                   numbers[0]               list.get(0)
+   Remove last           numbers.pop();           remove last
+
+      Index starts at 0. `Person[] public people;` is a list of Person structs.
+
+  MAPPING = HashMap
+
+ 
+mapping(address => uint256) public balances;
+balances[msg.sender] = 100;
+           - Key = address, value = balance.
+           - No loop over keys, no `.length`.
+
+            **Array vs mapping**
+
+                              Array                            Mapping 
+Order                    Yes (0, 1, 2...)                   No 
+Loop                     Possible                           Not possible 
+Find one item            Need the index                     Direct by key (fast, low gas) 
+Missing key / index      Error (revert)                     Default value (0) 
+Use for                  List of all people                 "Balance of this address" 
+
+Q1. `numbers` holds 5, 8, 12. What is `numbers[1]`?
+8. Index 0 = 5, index 1 = 8, index 2 = 12. (Mistake to avoid: the "default 0" rule is for mappings, not arrays.)
+
+**Q2. What do you get when you read a key that does not exist in a mapping?**
+The default value (0), no error.
+
+**Q3. To store the balance of one address, array or mapping? Why?**
+Mapping. You access the value directly by the address key (no index needed), it is fast, and it costs less gas. Arrays are accessed by index and can be looped, but a mapping cannot be looped.
+
+**Q4. `numbers` has 3 items. What happens on `numbers[5]`?**
+An error (revert). An array does not return 0 for an index that does not exist.
+
+--------------------------------------------------------------------------------------------------------
+                               CHUNK 6: VARIABLES
+
+              State variable                                        Local variable                                      Global variable 
+ Where        Inside the contract, outside functions                 Inside a function                                  Built in, no declaration 
+Stored        Blockchain storage (permanent)                         Temporary, gone when the function ends             Blockchain info 
+Gas           High (writes cost more)                                Low                                                  Low 
+Java          Class field                                            Local variable in a method                            N/A 
+
+Common global variables:
+
+            Variable                    Gives 
+           `msg.sender`                Address that directly called the function
+           `msg.value`                 ETH sent with the call (in wei) 
+           `block.timestamp`           Time of the current block 
+           `block.number`              Current block number 
+
+     contract Variables {
+             uint256 public count;          // state
+             address public lastCaller;     // state
+             uint256 public lastTime;       // state
+
+             function increment() public {
+                   uint256 newCount = count + 1;   // local
+                   count = newCount;
+                   lastCaller = msg.sender;        // global
+                   lastTime = block.timestamp;     // global
+             }
+          }
+
+
+**Q1. State variable vs local variable?**
+      A state variable is declared outside functions, inside the contract, and stays stored on the blockchain. 
+      A local variable is declared inside a function and disappears when the function ends.
+
+**Q2. What is `msg.sender`? What type of variable?**
+It holds the address of whoever called the function. It is a global variable. (Spelling: `msg.sender`.)
+
+**Q3. After `increment()` finishes, does `newCount` still exist? Why?**
+No. It is a local variable, so it is reset every time the function runs and is not stored.
+
+
+## Exercise: Profile Contract
+
+**Task:** Store details of people (name, age, wallet address) and show how many people are stored.
+
+Clean solution:
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Profile {
+    struct Person {
+        string name;
+        uint256 age;
+        address wallet;
+    }
+
+    Person[] public people;
+
+    function addPerson(string memory _name, uint256 _age) public {
+        people.push(Person(_name, _age, msg.sender));
+    }
+
+    function getCount() public view returns (uint256) {
+        return people.length;
+    }
+}
+
+
+ 
